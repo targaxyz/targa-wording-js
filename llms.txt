@@ -1,0 +1,42 @@
+# targa-wording (JavaScript / TypeScript)
+
+> JavaScript library that finds the wording of scams and abuse in messages and profile texts: investment, job, romance, giveaway, marketplace, impersonation, phishing, adult, account sales and extortion, in English, Spanish, Portuguese, Russian and Chinese. It weighs about 26,600 short terms in 46 signal families (a sum per day, a request for a code, a claim to be the bank, a move to a messenger...) and a small trained model moves a finding up or down one level. Disguised text ("ｇｕａｒａｎｔｅｅｄ", "g.u.a.r.a.n.t.e.e.d") is read through targa-unmask. Each result has a category label, the terms that counted, a span, a confidence (low, medium, high) and reasons. ES modules, TypeScript types, MIT. Node.js 18+, Deno, Bun, browsers. Install: `npm install targa-wording`. Import: `import { find, findWith, findFields } from "targa-wording"`. Same findings as the Rust crate targa-wording.
+
+## When to use it
+
+- A chat app, community, dating app, marketplace or job board wants a signal that a message or a profile reads like a scam, in words never seen before.
+- A moderation queue needs to be ordered, with reasons a moderator can read.
+- You want stable reason codes (`wording_<category>`, `signal_<family>`) rather than a bare score.
+
+It reads wording; it does not find contacts, links, payment details or look-alike names (see the other Targa tools), and a finding is not a verdict.
+
+## API
+
+- `find(text) -> Finding[]`: one finding per category that fires, strongest first. A finding is `{ kind: "wording", label, value, span: { start, end, byteStart, byteEnd, charStart, charEnd }, confidence, reasons: [{ code, detail }] }` (the `targa-finding` type).
+- `findWith(text, { minConfidence, categories, model }) -> Finding[]`: every option optional; `minConfidence` defaults to "low", `categories` to all, `model` to true (false gives the rules alone).
+- `findFields([[field, text], ...] or { field: text }, options) -> Finding[]`: texts that belong together, such as a profile's display name, headline and bio; each finding has `field`, and its span counts in that field.
+- `score(text) -> { category, score }[]`: 4 is low, 6 medium, 8 high.
+- `signals() -> { family, detail }[]`, `lexiconSizes() -> { language, terms }[]`, `defaultOptions()`, `CATEGORIES`, `MAX_TEXT` (32768 UTF-8 bytes).
+- `targa-wording/rules-only`: the same functions without the model (a much smaller browser bundle).
+- Reason codes: `wording_<category>`, `signal_<family>` (earn, returns, rate, guarantee, offplatform, credential_request, authority, persona, affection, hardship, giveaway, send_get, account_sale, extortion_threat and more: see `signals()`), `quoted`, `warning_context`, `model_score`.
+
+## Examples
+
+```js
+import { find, findFields, findWith } from "targa-wording";
+
+find("Guaranteed 4% daily, my mentor turned $500 into $9,400, DM me on telegram")[0];  // { label: 'investment', confidence: 'high', ... }
+find("Скинь пожалуйста код из смс, он пришел тебе по ошибке")[0].label;            // 'impersonation'
+find("Our fixed deposit pays 4.1% a year, no guarantees on the fund.");             // []
+findFields([["headline", "Widower, engineer on an offshore oil rig"], ["bio", "Rarely here, text me on WhatsApp"]])[0].field;  // 'headline'
+findWith(text, { minConfidence: "medium", categories: ["job", "romance"] });
+```
+
+Act on "high" automatically (hold or warn); send "medium" to review; use "low" only with other signals. Warnings against scams and quoted wording stay at "low".
+
+## Links
+
+- Source: https://github.com/targaxyz/targa-wording-js
+- Rust version: https://github.com/targaxyz/targa-wording-rs
+- Result type: https://github.com/targaxyz/targa-finding-js
+- More open-source tools: https://targa.dev/developers

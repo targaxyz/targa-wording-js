@@ -1,0 +1,20 @@
+# Records what the Rust crate finds, for test/rust-parity.json.gz. Expects the
+# Rust repositories next to this one: ../targa-wording-rs, ../targa-rs and
+# ../targa-unmask-rs. Run through scripts/make-parity.sh.
+[package]
+name = "wording-dump"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+targa-wording = { path = "../../../targa-wording-rs", features = ["serde"] }
+serde_json = "1"
+
+# The Rust repos checked out next to this one, so the answers come from the
+# same code the JavaScript dependencies were ported from.
+[patch.crates-io]
+targa-finding = { path = "../../../targa-rs/crates/targa-finding" }
+targa-unmask = { path = "../../../targa-unmask-rs" }
+
+[workspace]

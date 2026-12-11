@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "targa-wording (JavaScript)",
+  "description": "Find the wording of scams and abuse (investment, job, romance, giveaway, marketplace, impersonation, phishing, adult, account sales, extortion) in messages and profile texts in English, Spanish, Portuguese, Russian and Chinese, in JavaScript and TypeScript: signal families weighed by category, a small trained model, every finding with a span, a confidence and reason codes.",
+  "folders": [],
+  "excludeFolders": ["test", "scripts", "data"],
+  "excludeFiles": ["src/rules-data.js", "src/model-data.js", "src/unicode.js"],
+  "rules": [
+    "Import named functions: `import { find, findWith, findFields } from \"targa-wording\"`. The package is ESM only and synchronous.",
+    "Findings are targa-finding objects with kind \"wording\": match on `label` (the category) and `reasons[].code` (`wording_<category>`, `signal_<family>`, `quoted`, `warning_context`, `model_score`), never on `detail`.",
+    "For a profile, pass its fields together to findFields as [field, text] pairs so families in different fields count together; the span is relative to the finding's `field`.",
+    "Act on confidence \"high\" automatically; treat \"medium\" as a signal for review and \"low\" only together with other signals. A finding is not a verdict.",
+    "For a smaller browser bundle without the trained model, import the same functions from \"targa-wording/rules-only\"; `findWith(text, { model: false })` gives the same findings."
+  ]
+}

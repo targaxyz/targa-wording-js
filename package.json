@@ -1,0 +1,40 @@
+{
+  "name": "targa-wording",
+  "version": "0.1.0",
+  "description": "Find the wording of scams and abuse in messages and profiles (investment, job, romance, giveaway, marketplace, impersonation, phishing, adult, account sales, extortion) by weighing signal families, in five languages, with a small trained model.",
+  "keywords": ["spam", "scam", "moderation", "trust-safety", "phishing", "fraud", "anti-spam", "romance-scam", "investment-scam", "job-scam", "marketplace", "text-classification"],
+  "homepage": "https://targa.dev/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/targaxyz/targa-wording-js.git"
+  },
+  "bugs": "https://github.com/targaxyz/targa-wording-js/issues",
+  "license": "MIT",
+  "author": "Targa (https://targa.dev)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./rules-only": {
+      "types": "./src/rules-only.d.ts",
+      "default": "./src/rules-only.js"
+    }
+  },
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "files": ["src", "LICENSE-UNICODE", "llms.txt"],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "targa-finding": "^0.1.0",
+    "targa-unmask": "^0.2.0"
+  },
+  "scripts": {
+    "test": "node scripts/build-data.mjs --check && node --test",
+    "build:data": "node scripts/build-data.mjs"
+  }
+}
